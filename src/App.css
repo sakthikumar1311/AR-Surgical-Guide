@@ -1,0 +1,212 @@
+.app {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  min-height: 100vh;
+  color: #333;
+  overflow: visible;
+}
+
+#instructions {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 800px;
+  margin: 10px auto;
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#webcam-preview {
+  text-align: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: none;
+  border-radius: 10px;
+  margin: 10px auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: visible;
+}
+
+a-scene {
+  width: 100%;
+  height: 60vh;
+  border-radius: 10px;
+  overflow: visible;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 10px auto;
+}
+
+button {
+  padding: 12px 24px;
+  margin: 5px;
+  font-size: 16px;
+  background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+  border: 1px solid #9370DB;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
+  font-weight: bold;
+  color: #333;
+  width: auto;
+  max-width: none;
+}
+
+button:hover {
+  background: linear-gradient(to bottom, #f8f8ff, #e6e6fa);
+  border-color: #7b68ee;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(147, 112, 219, 0.3);
+}
+
+#step-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navigation-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #instructions {
+    width: 95%;
+    padding: 15px;
+  }
+
+  #webcam-preview {
+    width: 95%;
+  }
+
+  a-scene {
+    width: 95%;
+    height: 50vh;
+  }
+
+  .horizontal-step-info,
+  .horizontal-buttons,
+  .horizontal-steps {
+    flex-direction: column !important;
+  }
+
+  .step-panel,
+  .step-tab {
+    min-width: auto;
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+
+/* Horizontal Layout Styles */
+.horizontal-step-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.step-panel {
+  padding: 10px;
+  border: 1px solid #9370DB;
+  background: rgba(147, 112, 219, 0.1);
+  border-radius: 5px;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .horizontal-step-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+.horizontal-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  padding: 10px 0;
+  justify-items: center;
+}
+
+.step-tab {
+  width: 100%;
+  max-width: 300px;
+  padding: 15px;
+  border: 1px solid #9370DB;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  margin: 10px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.video-container video,
+.video-container canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#step-display ul {
+  display: none; /* Hide original vertical list if still present */
+}
